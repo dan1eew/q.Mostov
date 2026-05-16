@@ -1,12 +1,96 @@
-﻿<Window x:Class="q.Mostov.MainWindow"
+<Window x:Class="q.Mostov.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:q.Mostov"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="Импорт XML/JSON в PostgreSQL" Height="780" Width="1220"
+        Background="#202124" Foreground="#F1F3F4" FontFamily="Segoe UI">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="12" Background="#2B2D31" CornerRadius="8" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Подключение к PostgreSQL" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <UniformGrid Columns="6" Margin="0,0,0,8">
+                    <StackPanel Margin="6,0"><TextBlock Text="Host"/><TextBox Name="HostTextBox" Text="localhost"/></StackPanel>
+                    <StackPanel Margin="6,0"><TextBlock Text="Port"/><TextBox Name="PortTextBox" Text="5432"/></StackPanel>
+                    <StackPanel Margin="6,0"><TextBlock Text="Database"/><TextBox Name="DatabaseTextBox"/></StackPanel>
+                    <StackPanel Margin="6,0"><TextBlock Text="User"/><TextBox Name="UserTextBox"/></StackPanel>
+                    <StackPanel Margin="6,0"><TextBlock Text="Password"/><PasswordBox Name="PasswordBox"/></StackPanel>
+                    <StackPanel Margin="6,0"><TextBlock Text="Schema"/><TextBox Name="SchemaTextBox" Text="public"/></StackPanel>
+                </UniformGrid>
+                <WrapPanel>
+                    <Button Name="TestConnectionButton" Content="Проверить подключение" Click="TestConnectionButton_Click" Padding="12,6" Margin="0,0,8,0"/>
+                    <TextBlock Name="ConnectionStatusText" VerticalAlignment="Center" Foreground="#8AB4F8" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Padding="12" Background="#2B2D31" CornerRadius="8" Margin="0,0,0,10">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <Button Name="OpenFileButton" Content="Открыть XML / JSON" Click="OpenFileButton_Click" Padding="12,6" Margin="0,0,8,0"/>
+                    <TextBlock Name="FileInfoText" VerticalAlignment="Center" Foreground="#E8EAED" />
+                </StackPanel>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid Name="PreviewDataGrid"
+                              Grid.Column="0"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="False"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              Background="#202124"
+                              Foreground="#F1F3F4"
+                              GridLinesVisibility="All"
+                              BorderBrush="#5F6368"
+                              BorderThickness="1"
+                              Margin="0,0,10,0" />
+
+                    <GroupBox Grid.Column="1" Header="Типы данных (редактируемые)" Foreground="#F1F3F4" BorderBrush="#5F6368">
+                        <DataGrid Name="ColumnsDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" Background="#202124" Foreground="#F1F3F4">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Колонка" Binding="{Binding ColumnName}" IsReadOnly="True" Width="*" />
+                                <DataGridComboBoxColumn Header="Тип Postgres"
+                                                        SelectedItemBinding="{Binding PostgresType, UpdateSourceTrigger=PropertyChanged}"
+                                                        Width="*"
+                                                        ItemsSource="{Binding Source={x:Static local:MainWindow.PostgresTypes}}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Padding="12" Background="#2B2D31" CornerRadius="8" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Параметры загрузки" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <UniformGrid Columns="2" Margin="0,0,0,8">
+                    <StackPanel Margin="6,0"><TextBlock Text="Имя таблицы"/><TextBox Name="TableNameTextBox"/></StackPanel>
+                    <StackPanel Margin="6,0"><TextBlock Text="Режим"/><ComboBox Name="ModeComboBox" SelectedIndex="0"><ComboBoxItem Content="Создать таблицу и загрузить"/><ComboBoxItem Content="Только загрузить в существующую"/></ComboBox></StackPanel>
+                </UniformGrid>
+                <Button Name="UploadButton" Content="Загрузить в PostgreSQL" Click="UploadButton_Click" Padding="12,8" Width="220"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="3" Padding="12" Background="#2B2D31" CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="Статус загрузки" FontWeight="SemiBold" />
+                <ProgressBar Name="UploadProgressBar" Height="18" Minimum="0" Maximum="100" Margin="0,6,0,6"/>
+                <TextBlock Name="UploadStatusText" Text="Ожидание действий..." Foreground="#8AB4F8" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>
