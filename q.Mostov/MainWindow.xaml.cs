@@ -1,28 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace q.Mostov
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void OpenConnectionsWindow_Click(object sender, RoutedEventArgs e)
+        {
+            new ConnectionsWindow().Show();
+        }
+
+        private void OpenImportWindow_Click(object sender, RoutedEventArgs e)
+        {
+            new ImportWindow().Show();
+        }
+
+        private void OpenStatusWindow_Click(object sender, RoutedEventArgs e)
+        {
+            new StatusWindow().Show();
         }
     }
 }

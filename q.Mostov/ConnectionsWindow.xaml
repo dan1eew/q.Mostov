@@ -1,0 +1,36 @@
+<Window x:Class="q.Mostov.ConnectionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Базы данных" Height="520" Width="980" Background="#1E1F22" Foreground="#F5F5F5" WindowStartupLocation="CenterOwner">
+    <Grid Margin="14">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Background="#2A2D33" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+            <DockPanel>
+                <TextBlock Text="Настройка подключений PostgreSQL" FontSize="20" FontWeight="Bold"/>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+            <Border Background="#2A2D33" CornerRadius="10" Padding="12" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Добавить подключение" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBox Name="NameBox" Margin="0,0,0,6"/>
+                    <TextBox Name="HostBox" Text="localhost" Margin="0,0,0,6"/>
+                    <TextBox Name="PortBox" Text="5432" Margin="0,0,0,6"/>
+                    <TextBox Name="DbBox" Margin="0,0,0,6"/>
+                    <TextBox Name="UserBox" Margin="0,0,0,6"/>
+                    <PasswordBox Name="PassBox" Margin="0,0,0,6"/>
+                    <TextBox Name="SchemaBox" Text="public" Margin="0,0,0,8"/>
+                    <WrapPanel>
+                        <Button Content="Проверить" Click="Test_Click" Padding="10,5" Margin="0,0,8,0"/>
+                        <Button Content="Сохранить" Click="Save_Click" Padding="10,5"/>
+                    </WrapPanel>
+                    <TextBlock Name="StateText" Margin="0,10,0,0" Foreground="#8AB4F8"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Background="#2A2D33" CornerRadius="10" Padding="12">
+                <DataGrid Name="ProfilesGrid" AutoGenerateColumns="True" CanUserAddRows="False" Background="#1E1F22" Foreground="#F5F5F5"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
