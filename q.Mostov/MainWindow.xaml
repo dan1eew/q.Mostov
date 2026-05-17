@@ -1,31 +1,59 @@
 <Window x:Class="q.Mostov.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Mostov Data Loader" Height="240" Width="920"
-        Background="#1E1F22" Foreground="#F5F5F5" WindowStartupLocation="CenterScreen">
-    <Grid Margin="14">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        Title="Mostov Data Loader" Height="320" Width="980" WindowStartupLocation="CenterScreen"
+        Background="#16181D" Foreground="#F5F5F5">
+    <Window.Resources>
+        <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FF8A00" Offset="0"/>
+            <GradientStop Color="#FF6A00" Offset="1"/>
+        </LinearGradientBrush>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#F28C28"/>
+            <Setter Property="BorderBrush" Value="#FFA94D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#FF9F43"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter Property="Background" Value="#E67E22"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
-        <Border Background="#2A2D33" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+        <Border CornerRadius="14" Padding="16" Background="{StaticResource HeaderBrush}" Margin="0,0,0,12">
             <DockPanel>
-                <TextBlock Text="Mostov Data Loader" FontSize="24" FontWeight="Bold" Foreground="#DDE3EA" DockPanel.Dock="Left"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="Окно: Базы данных" Click="OpenConnectionsWindow_Click" Margin="0,0,8,0" Padding="12,6"/>
-                    <Button Content="Окно: Импорт" Click="OpenImportWindow_Click" Margin="0,0,8,0" Padding="12,6"/>
-                    <Button Content="Окно: Статус" Click="OpenStatusWindow_Click" Padding="12,6"/>
+                <StackPanel>
+                    <TextBlock Text="Mostov Data Loader" FontSize="28" FontWeight="Bold"/>
+                    <TextBlock Text="Импорт XML/JSON в PostgreSQL" Opacity="0.92"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Content="Базы данных" Click="OpenConnectionsWindow_Click"/>
+                    <Button Content="Импорт" Click="OpenImportWindow_Click"/>
+                    <Button Content="Статус" Click="OpenStatusWindow_Click" Margin="0"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <Border Grid.Row="1" Background="#2A2D33" CornerRadius="10" Padding="14">
+        <Border Grid.Row="1" Background="#20242B" CornerRadius="12" Padding="20">
             <StackPanel>
-                <TextBlock Text="Удобная навигация по окнам" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                <TextBlock Text="1) Базы данных: добавление/проверка подключений." Margin="0,0,0,6"/>
-                <TextBlock Text="2) Импорт: загрузка XML/JSON, предпросмотр, редактирование типов, загрузка в PostgreSQL." Margin="0,0,0,6"/>
-                <TextBlock Text="3) Статус: просмотр журнала операций и хода загрузки."/>
+                <TextBlock Text="Современный рабочий центр" FontSize="22" FontWeight="SemiBold" Foreground="#FFD29C" Margin="0,0,0,8"/>
+                <TextBlock Text="• Управляйте подключениями, шаблонами и загрузками в отдельных окнах." Margin="0,0,0,6"/>
+                <TextBlock Text="• Оранжевые акценты и реакция кнопок на наведение создают живой интерфейс." Margin="0,0,0,6"/>
+                <TextBlock Text="• Используйте шаблоны импорта, чтобы быстрее загружать типовые файлы."/>
             </StackPanel>
         </Border>
     </Grid>

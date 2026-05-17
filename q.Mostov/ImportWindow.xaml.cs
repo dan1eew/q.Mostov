@@ -27,6 +27,7 @@ namespace q.Mostov
         {
             InitializeComponent();
             RefreshConnections_Click(null, null);
+            RefreshTemplates();
         }
 
         private void RefreshConnections_Click(object sender, RoutedEventArgs e)
@@ -37,17 +38,71 @@ namespace q.Mostov
                 ConnectionsCombo.SelectedIndex = 0;
         }
 
+
+        private void RefreshTemplates()
+        {
+            TemplatesCombo.ItemsSource = null;
+            TemplatesCombo.ItemsSource = AppState.Templates;
+        }
+
+        private void SaveTemplate_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = ConnectionsCombo.SelectedItem as DbConnectionProfile;
+            if (selected == null || string.IsNullOrWhiteSpace(TemplateNameBox.Text)) return;
+            var existing = AppState.Templates.FirstOrDefault(t => t.Name == TemplateNameBox.Text.Trim());
+            var template = existing ?? new ImportTemplate();
+            template.Name = TemplateNameBox.Text.Trim();
+            template.TableName = TableNameBox.Text.Trim();
+            template.ConnectionName = selected.Name;
+            template.FilePath = StatusText.Text.StartsWith("Файл:") ? StatusText.Text.Substring(6).Split('|')[0].Trim() : string.Empty;
+            if (existing == null) AppState.Templates.Add(template);
+            RefreshTemplates();
+            AppState.AddStatus("Сохранен шаблон: " + template.Name);
+        }
+
+        private void ApplyTemplate_Click(object sender, RoutedEventArgs e)
+        {
+            var t = TemplatesCombo.SelectedItem as ImportTemplate;
+            if (t == null) return;
+            TableNameBox.Text = t.TableName;
+            var profile = AppState.Profiles.FirstOrDefault(x => x.Name == t.ConnectionName);
+            if (profile != null) ConnectionsCombo.SelectedItem = profile;
+            if (!string.IsNullOrWhiteSpace(t.FilePath) && File.Exists(t.FilePath))
+            {
+                LoadFileIntoPreview(t.FilePath);
+            }
+            AppState.AddStatus("Применен шаблон: " + t.Name);
+        }
+
+        private void DeleteTemplate_Click(object sender, RoutedEventArgs e)
+        {
+            var t = TemplatesCombo.SelectedItem as ImportTemplate;
+            if (t == null) return;
+            AppState.Templates.Remove(t);
+            RefreshTemplates();
+            AppState.AddStatus("Удален шаблон: " + t.Name);
+        }
+
+        private void TemplatesCombo_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            var t = TemplatesCombo.SelectedItem as ImportTemplate;
+            if (t != null) TemplateNameBox.Text = t.Name;
+        }
+
+        private void LoadFileIntoPreview(string filePath)
+        {
+            var extension = Path.GetExtension(filePath)?.ToLowerInvariant();
+            _previewTable = extension == ".xml" ? LoadXml(filePath) : LoadJson(filePath);
+            PreviewGrid.ItemsSource = _previewTable.DefaultView;
+            TypesGrid.ItemsSource = BuildColumnMappings(_previewTable);
+            StatusText.Text = $"Файл: {filePath} | строк: {_previewTable.Rows.Count}, колонок: {_previewTable.Columns.Count}";
+        }
         private void Open_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new OpenFileDialog { Filter = "Data files|*.xml;*.json|XML|*.xml|JSON|*.json", Multiselect = false };
             if (dialog.ShowDialog() != true) return;
 
-            var extension = Path.GetExtension(dialog.FileName)?.ToLowerInvariant();
-            _previewTable = extension == ".xml" ? LoadXml(dialog.FileName) : LoadJson(dialog.FileName);
-
-            PreviewGrid.ItemsSource = _previewTable.DefaultView;
-            TypesGrid.ItemsSource = BuildColumnMappings(_previewTable);
-            StatusText.Text = $"Файл: {Path.GetFileName(dialog.FileName)} | строк: {_previewTable.Rows.Count}, колонок: {_previewTable.Columns.Count}";
+            LoadFileIntoPreview(dialog.FileName);
             AppState.AddStatus("Файл открыт: " + Path.GetFileName(dialog.FileName));
 
             if (string.IsNullOrWhiteSpace(TableNameBox.Text))

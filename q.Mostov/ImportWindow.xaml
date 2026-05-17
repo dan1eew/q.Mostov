@@ -2,32 +2,58 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:q.Mostov"
-        Title="Импорт данных" Height="760" Width="1250" Background="#1E1F22" Foreground="#F5F5F5" WindowStartupLocation="CenterOwner">
+        Title="Импорт данных" Height="820" Width="1280" Background="#16181D" Foreground="#F5F5F5" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#F28C28"/>
+            <Setter Property="BorderBrush" Value="#FFA94D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
     <Grid Margin="14">
-        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <Border Background="#2A2D33" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+        <Border Background="#22262D" CornerRadius="12" Padding="12" Margin="0,0,0,10">
             <WrapPanel>
-                <ComboBox Name="ConnectionsCombo" Width="280" DisplayMemberPath="Name" Margin="0,0,8,0"/>
-                <Button Content="Обновить подключения" Click="RefreshConnections_Click" Margin="0,0,8,0" Padding="10,5"/>
-                <Button Content="Открыть XML/JSON" Click="Open_Click" Margin="0,0,8,0" Padding="10,5"/>
-                <TextBox Name="TableNameBox" Width="220" Margin="0,0,8,0"/>
-                <Button Content="Загрузить в БД" Click="Upload_Click" Padding="10,5"/>
+                <ComboBox Name="ConnectionsCombo" Width="260" DisplayMemberPath="Name" Margin="0,0,8,0"/>
+                <Button Content="Обновить" Click="RefreshConnections_Click" Margin="0,0,8,0"/>
+                <Button Content="Открыть XML/JSON" Click="Open_Click" Margin="0,0,8,0"/>
+                <TextBox Name="TableNameBox" Width="210" Margin="0,0,8,0"/>
+                <Button Content="Загрузить" Click="Upload_Click"/>
             </WrapPanel>
         </Border>
-        <Grid Grid.Row="1">
+
+        <Border Grid.Row="1" Background="#22262D" CornerRadius="12" Padding="12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox Name="TemplateNameBox" Grid.Column="0" Margin="0,0,8,0" ToolTip="Название шаблона"/>
+                <ComboBox Name="TemplatesCombo" Grid.Column="1" DisplayMemberPath="Name" Margin="0,0,8,0" SelectionChanged="TemplatesCombo_SelectionChanged"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Content="Сохранить шаблон" Click="SaveTemplate_Click" Margin="0,0,8,0"/>
+                    <Button Content="Применить" Click="ApplyTemplate_Click" Margin="0,0,8,0"/>
+                    <Button Content="Удалить" Click="DeleteTemplate_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
-            <DataGrid Name="PreviewGrid" Grid.Column="0" AutoGenerateColumns="True" CanUserAddRows="False" Background="#1E1F22" Foreground="#F5F5F5" Margin="0,0,8,0"/>
-            <DataGrid Name="TypesGrid" Grid.Column="1" AutoGenerateColumns="False" CanUserAddRows="False" Background="#1E1F22" Foreground="#F5F5F5">
+            <DataGrid Name="PreviewGrid" Grid.Column="0" AutoGenerateColumns="True" CanUserAddRows="False" Background="#1A1E24" Foreground="#F5F5F5" Margin="0,0,8,0"/>
+            <DataGrid Name="TypesGrid" Grid.Column="1" AutoGenerateColumns="False" CanUserAddRows="False" Background="#1A1E24" Foreground="#F5F5F5">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Колонка" Binding="{Binding ColumnName}" IsReadOnly="True" Width="*"/>
                     <DataGridComboBoxColumn Header="Тип" SelectedItemBinding="{Binding PostgresType}" Width="*" ItemsSource="{Binding Source={x:Static local:ImportWindow.PostgresTypes}}"/>
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
-        <Border Grid.Row="2" Background="#2A2D33" CornerRadius="10" Padding="12" Margin="0,10,0,0">
+
+        <Border Grid.Row="3" Background="#22262D" CornerRadius="12" Padding="12" Margin="0,10,0,0">
             <StackPanel>
                 <ProgressBar Name="Progress" Height="18" Minimum="0" Maximum="100"/>
-                <TextBlock Name="StatusText" Margin="0,8,0,0" Foreground="#8AB4F8" Text="Ожидание..."/>
+                <TextBlock Name="StatusText" Margin="0,8,0,0" Foreground="#FFBE75" Text="Ожидание..."/>
             </StackPanel>
         </Border>
     </Grid>
